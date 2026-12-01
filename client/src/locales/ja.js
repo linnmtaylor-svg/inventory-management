@@ -223,6 +223,34 @@ export default {
     }
   },
 
+  // Purchase Orders
+  purchaseOrder: {
+    createButton: '発注書を作成',
+    viewButton: '発注書を表示',
+    createTitle: '発注書の作成',
+    viewTitle: '発注書',
+    orderId: '注文ID',
+    sku: 'SKU',
+    itemName: '品目名',
+    shortage: '不足',
+    units: '個',
+    supplierName: '仕入先名',
+    quantity: '数量',
+    unitCost: '単価（USD）',
+    total: '合計',
+    expectedDelivery: '納品予定日',
+    notes: '備考',
+    optional: '任意',
+    submit: '発注書を作成',
+    submitting: '送信中...',
+    poNumber: '発注書番号',
+    status: 'ステータス',
+    createdDate: '作成日',
+    loading: '発注書を読み込み中...',
+    loadError: '発注書の読み込みに失敗しました',
+    createError: '発注書の作成に失敗しました'
+  },
+
   // Filters
   filters: {
     timePeriod: '期間',
