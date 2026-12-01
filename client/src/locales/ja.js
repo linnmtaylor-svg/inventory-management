@@ -237,6 +237,7 @@ export default {
     supplierName: '仕入先名',
     quantity: '数量',
     unitCost: '単価（USD）',
+    unitCostDisplay: '単価',
     total: '合計',
     expectedDelivery: '納品予定日',
     notes: '備考',

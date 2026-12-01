@@ -237,6 +237,7 @@ export default {
     supplierName: 'Supplier Name',
     quantity: 'Quantity',
     unitCost: 'Unit Cost (USD)',
+    unitCostDisplay: 'Unit Cost',
     total: 'Total',
     expectedDelivery: 'Expected Delivery Date',
     notes: 'Notes',

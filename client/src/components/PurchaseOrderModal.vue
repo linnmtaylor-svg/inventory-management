@@ -98,7 +98,7 @@
                   <div class="info-value">{{ purchaseOrder.quantity }} {{ t('purchaseOrder.units') }}</div>
                 </div>
                 <div class="info-item">
-                  <div class="info-label">{{ t('purchaseOrder.unitCost') }}</div>
+                  <div class="info-label">{{ t('purchaseOrder.unitCostDisplay') }}</div>
                   <div class="info-value">{{ formatMoney(purchaseOrder.unit_cost, 2) }}</div>
                 </div>
                 <div class="info-item">
