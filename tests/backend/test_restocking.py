@@ -152,6 +152,66 @@ class TestRestockingOrdersEndpoints:
             })
             assert response.status_code == 400
 
+    def test_create_restocking_order_total_equal_to_budget(self, client):
+        """Test that an order costing exactly the budget is accepted."""
+        forecasts = get_forecasts_by_sku(client)
+        exact_budget = 150 * forecasts["WDG-001"]["unit_cost"]
+        response = client.post("/api/restocking-orders", json={
+            "budget": exact_budget,
+            "items": [{"item_sku": "WDG-001", "quantity": 150}]
+        })
+        assert response.status_code == 201
+        assert abs(response.json()["total_cost"] - exact_budget) < 0.01
+
+    def test_create_restocking_order_non_positive_budget(self, client):
+        """Test that a zero or negative budget is rejected."""
+        for budget in (0, -100):
+            response = client.post("/api/restocking-orders", json={
+                "budget": budget,
+                "items": [{"item_sku": "GSK-203", "quantity": 1}]
+            })
+            assert response.status_code == 400
+            assert "budget" in response.json()["detail"].lower()
+
+    def test_create_restocking_order_duplicate_sku(self, client):
+        """Test that the same SKU twice in one order is rejected."""
+        response = client.post("/api/restocking-orders", json={
+            "budget": 1000,
+            "items": [
+                {"item_sku": "GSK-203", "quantity": 1},
+                {"item_sku": "GSK-203", "quantity": 2}
+            ]
+        })
+        assert response.status_code == 400
+        assert "once" in response.json()["detail"].lower()
+
+    def test_create_restocking_order_partial_invalid_not_saved(self, client):
+        """Test that one invalid line rejects the whole order and nothing is saved."""
+        response = client.post("/api/restocking-orders", json={
+            "budget": 1000,
+            "items": [
+                {"item_sku": "GSK-203", "quantity": 1},
+                {"item_sku": "NOPE-999", "quantity": 1}
+            ]
+        })
+        assert response.status_code == 400
+        assert client.get("/api/restocking-orders").json() == []
+
+    def test_restocking_order_lines_keep_request_order(self, client):
+        """Test that response lines follow the request order and carry their own lead times."""
+        forecasts = get_forecasts_by_sku(client)
+        skus = ["CTL-330", "GSK-203", "BRG-102"]
+        response = client.post("/api/restocking-orders", json={
+            "budget": 100000,
+            "items": [{"item_sku": sku, "quantity": 1} for sku in skus]
+        })
+        assert response.status_code == 201
+
+        lines = response.json()["items"]
+        assert [line["item_sku"] for line in lines] == skus
+        for line in lines:
+            assert line["lead_time_days"] == forecasts[line["item_sku"]]["lead_time_days"]
+
     def test_create_restocking_order_missing_fields(self, client):
         """Test that a request missing required fields fails validation."""
         response = client.post("/api/restocking-orders", json={"items": []})

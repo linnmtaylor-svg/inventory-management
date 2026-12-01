@@ -347,6 +347,11 @@ def create_restocking_order(request: CreateRestockingOrderRequest):
     """Submit a restocking order. Prices and lead times come from the demand forecast data, not the client."""
     if not request.items:
         raise HTTPException(status_code=400, detail="Order must contain at least one item")
+    if request.budget <= 0:
+        raise HTTPException(status_code=400, detail="Budget must be greater than 0")
+    skus = [line.item_sku for line in request.items]
+    if len(skus) != len(set(skus)):
+        raise HTTPException(status_code=400, detail="Each item SKU can only appear once per order")
 
     forecasts_by_sku = {f["item_sku"]: f for f in demand_forecasts}
     lines = []
