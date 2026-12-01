@@ -52,7 +52,7 @@
           <button
             type="button"
             class="place-order-btn"
-            :disabled="recommended.length === 0 || submitting"
+            :disabled="recommended.length === 0 || submitting || placedOrder !== null"
             @click="placeOrder"
           >
             {{ submitting ? t('restocking.placingOrder') : t('restocking.placeOrder') }}
@@ -103,7 +103,7 @@
 </template>
 
 <script>
-import { ref, computed, onMounted } from 'vue'
+import { ref, computed, watch, onMounted } from 'vue'
 import { api } from '../api'
 import { useI18n } from '../composables/useI18n'
 import { formatCurrency as formatCurrencyUtil, formatCurrencyWithDecimals } from '../utils/currency'
@@ -197,8 +197,14 @@ export default {
       }
     }
 
+    // A new budget means a new recommendation: clear the previous result and allow ordering again
+    watch(budget, () => {
+      placedOrder.value = null
+      orderError.value = null
+    })
+
     const placeOrder = async () => {
-      if (recommended.value.length === 0 || submitting.value) return
+      if (recommended.value.length === 0 || submitting.value || placedOrder.value) return
       try {
         submitting.value = true
         orderError.value = null
