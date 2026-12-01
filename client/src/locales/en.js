@@ -6,6 +6,7 @@ export default {
     orders: 'Orders',
     finance: 'Finance',
     demandForecast: 'Demand Forecast',
+    restocking: 'Restocking',
     companyName: 'Catalyst Components',
     subtitle: 'Inventory Management System'
   },
@@ -185,6 +186,36 @@ export default {
       change: 'Change',
       trend: 'Trend',
       period: 'Period'
+    }
+  },
+
+  // Restocking
+  restocking: {
+    title: 'Restocking',
+    description: 'Get recommended restocking orders based on forecasted demand and your budget',
+    budget: 'Budget',
+    recommendedItems: 'Recommended Items',
+    placeOrder: 'Place Order',
+    placingOrder: 'Placing Order...',
+    empty: 'No items fit within the selected budget. Increase the budget to see recommendations.',
+    loadError: 'Failed to load demand forecasts',
+    orderError: 'Failed to place the restocking order',
+    orderSuccess: 'Order {orderNumber} was submitted. Expected delivery: {date}.',
+    viewOrders: 'View orders',
+    summary: {
+      orderTotal: 'Order Total',
+      ofBudget: 'of {budget} budget',
+      remainingBudget: 'Remaining Budget',
+      longestLeadTime: 'Longest Lead Time',
+      days: '{count} days'
+    },
+    table: {
+      item: 'Item',
+      trend: 'Trend',
+      quantity: 'Quantity',
+      unitCost: 'Unit Cost',
+      lineTotal: 'Line Total',
+      leadTime: 'Lead Time (days)'
     }
   },
 
