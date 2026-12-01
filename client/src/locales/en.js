@@ -223,6 +223,35 @@ export default {
     }
   },
 
+  // Purchase Orders
+  purchaseOrder: {
+    createButton: 'Create PO',
+    viewButton: 'View PO',
+    createTitle: 'Create Purchase Order',
+    viewTitle: 'Purchase Order',
+    orderId: 'Order ID',
+    sku: 'SKU',
+    itemName: 'Item Name',
+    shortage: 'Shortage',
+    units: 'units',
+    supplierName: 'Supplier Name',
+    quantity: 'Quantity',
+    unitCost: 'Unit Cost (USD)',
+    unitCostDisplay: 'Unit Cost',
+    total: 'Total',
+    expectedDelivery: 'Expected Delivery Date',
+    notes: 'Notes',
+    optional: 'optional',
+    submit: 'Create Purchase Order',
+    submitting: 'Submitting...',
+    poNumber: 'PO Number',
+    status: 'Status',
+    createdDate: 'Created',
+    loading: 'Loading purchase order...',
+    loadError: 'Failed to load purchase order',
+    createError: 'Failed to create purchase order'
+  },
+
   // Filters
   filters: {
     timePeriod: 'Time Period',
