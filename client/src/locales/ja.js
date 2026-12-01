@@ -107,7 +107,7 @@ export default {
     title: '注文',
     description: '顧客注文の表示と管理',
     allOrders: 'すべての注文',
-    submittedOrders: '発注済みの注文',
+    submittedOrders: '送信済みの補充発注',
     leadTimeDays: '{count}日',
     totalOrders: '総注文数',
     totalRevenue: '総収益',
@@ -204,7 +204,7 @@ export default {
     empty: '選択した予算に収まる品目がありません。予算を増やすと推奨が表示されます。',
     loadError: '需要予測の読み込みに失敗しました',
     orderError: '補充発注の送信に失敗しました',
-    orderSuccess: '注文 {orderNumber} を送信しました。納品予定日: {date}',
+    orderSuccess: '発注 {orderNumber} を受け付けました。予定配達日：{date}',
     viewOrders: '注文を表示',
     summary: {
       orderTotal: '発注合計',
@@ -219,7 +219,7 @@ export default {
       quantity: '数量',
       unitCost: '単価',
       lineTotal: '小計',
-      leadTime: 'リードタイム(日)'
+      leadTime: 'リードタイム（日）'
     }
   },
 
