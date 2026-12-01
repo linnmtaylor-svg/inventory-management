@@ -56,12 +56,12 @@
                     <div class="items-dropdown">
                       <div v-for="item in order.items" :key="item.item_sku" class="item-entry">
                         <span class="item-name">{{ translateProductName(item.item_name) }}</span>
-                        <span class="item-meta">{{ t('orders.quantity') }}: {{ item.quantity }} @ {{ currencySymbol }}{{ item.unit_cost.toFixed(2) }}</span>
+                        <span class="item-meta">{{ t('orders.quantity') }}: {{ item.quantity }} @ {{ formatAmount(item.unit_cost, v => v.toFixed(2)) }}</span>
                       </div>
                     </div>
                   </details>
                 </td>
-                <td class="col-value"><strong>{{ currencySymbol }}{{ Math.round(order.total_cost).toLocaleString() }}</strong></td>
+                <td class="col-value"><strong>{{ formatAmount(order.total_cost, v => Math.round(v).toLocaleString()) }}</strong></td>
                 <td class="col-status">{{ t('orders.leadTimeDays', { count: order.lead_time_days }) }}</td>
                 <td class="col-date">{{ formatDate(order.expected_delivery) }}</td>
                 <td class="col-status">
@@ -102,7 +102,7 @@
                     <div class="items-dropdown">
                       <div v-for="(item, idx) in order.items" :key="idx" class="item-entry">
                         <span class="item-name">{{ translateProductName(item.name) }}</span>
-                        <span class="item-meta">{{ t('orders.quantity') }}: {{ item.quantity }} @ {{ currencySymbol }}{{ item.unit_price }}</span>
+                        <span class="item-meta">{{ t('orders.quantity') }}: {{ item.quantity }} @ {{ formatAmount(item.unit_price) }}</span>
                       </div>
                     </div>
                   </details>
@@ -114,7 +114,7 @@
                 </td>
                 <td class="col-date">{{ formatDate(order.order_date) }}</td>
                 <td class="col-date">{{ formatDate(order.expected_delivery) }}</td>
-                <td class="col-value"><strong>{{ currencySymbol }}{{ order.total_value.toLocaleString() }}</strong></td>
+                <td class="col-value"><strong>{{ formatAmount(order.total_value, v => v.toLocaleString()) }}</strong></td>
               </tr>
             </tbody>
           </table>
@@ -125,19 +125,25 @@
 </template>
 
 <script>
-import { ref, onMounted, watch, computed } from 'vue'
+import { ref, onMounted, watch } from 'vue'
 import { api } from '../api'
 import { useFilters } from '../composables/useFilters'
 import { useI18n } from '../composables/useI18n'
+import { convertAmount } from '../utils/currency'
 
 export default {
   name: 'Orders',
   setup() {
     const { t, currentCurrency, translateProductName, translateCustomerName } = useI18n()
 
-    const currencySymbol = computed(() => {
-      return currentCurrency.value === 'JPY' ? '¥' : '$'
-    })
+    // Amounts from the API are in USD. In Japanese, convert to yen (same rate and rounding
+    // as utils/currency.js); in English, keep each column's existing USD formatting.
+    const formatAmount = (usdValue, formatUsd = (value) => value) => {
+      if (currentCurrency.value === 'JPY') {
+        return `¥${convertAmount(usdValue, 'JPY').toLocaleString('ja-JP')}`
+      }
+      return `$${formatUsd(usdValue)}`
+    }
     const loading = ref(true)
     const error = ref(null)
     const orders = ref([])
@@ -216,7 +222,7 @@ export default {
       getOrdersByStatus,
       getOrderStatusClass,
       formatDate,
-      currencySymbol,
+      formatAmount,
       translateProductName,
       translateCustomerName
     }
