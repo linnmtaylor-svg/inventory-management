@@ -54,6 +54,8 @@ npm install && npm run dev
 - `GET /api/dashboard/summary` - All filters
 - `GET /api/demand`, `/api/backlog` - No filters
 - `GET /api/spending/*` - Summary, monthly, categories, transactions
+- `GET /api/restocking-orders` - Restocking orders placed since server start (in memory), newest first
+- `POST /api/restocking-orders` - Place a restocking order; server prices items from demand forecasts, rejects invalid input with 400
 
 ## Common Issues
 1. Use unique keys in v-for (not `index`) - use `sku`, `month`, etc.
